@@ -1,4 +1,4 @@
-namespace core;
+namespace test_fixture_core;
 
 import std;
 

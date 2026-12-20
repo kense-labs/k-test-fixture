@@ -1,7 +1,7 @@
 namespace test_fixture;
 
 import std;
-import .internal.core;
+import .internal.test_fixture_core;
 
 struct FixtureScope {
     cap:   i64    = 8,
@@ -27,7 +27,7 @@ fn set_up(fx: FixtureScope&, res_id: i64) -> SetupResult {
     if res_id <= 0 || fx.cap <= 0 || fx.cap > 8 || fx.depth < 0 || fx.depth > fx.cap {
         return SetupResult { ok: false, rc: 1, depth_after: fx.depth };
     }
-    if core::has_id(fx.ids[..], fx.depth, res_id) {
+    if test_fixture_core::has_id(fx.ids[..], fx.depth, res_id) {
         return SetupResult { ok: false, rc: 2, depth_after: fx.depth };
     }
     if fx.depth >= fx.cap {
