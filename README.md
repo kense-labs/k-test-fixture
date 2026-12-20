@@ -1,6 +1,6 @@
 # k-test-fixture
 
-K0846 · 测试资源管理 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0846 · 测试资源管理 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 测试资源夹具生命周期管理器，追踪栈式资源获取与 LIFO 销毁，拒绝重复激活、容量越界与无效资源 ID。
 
@@ -11,7 +11,7 @@ K0846 · 测试资源管理 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import test_fixture;`：
 
 ```sh
-k add kense-labs/k-test-fixture --version "^0.1.0"
+k add kense-labs/k-test-fixture --version "^0.1.1"
 k lock
 k audit
 ```

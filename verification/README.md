@@ -1,10 +1,10 @@
 # 有限域契约验证
 
-- 实现提交 `12324d7fb45ec0b10f545273e2458f19bd27c0d3`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `d67c7dc658a575473e21d7b65c377da39922a0e7`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为测试资源夹具生命周期管理器，追踪栈式资源获取与 LIFO 销毁，拒绝重复激活、容量越界与无效资源 ID。
 - [独立判据及枚举](model.k) 生成 32 个观察值，期望为真的有 14 个，为假的有 18 个。
 - 输入边界为容量 1..3、已有资源数 0..3 与新资源 ID 共 36 组夹具生命周期校验。
-- 契约文件 SHA-256 为 `2be1dad46a4761092e180f61c35d5b6215747c3bfff6269baab26682bcaac7a7`。
+- 契约文件 SHA-256 为 `3aa2c097a017fa2e8583e29f1d7fb19da9114340884a0cff0d9ba665862535db`。
 
 ## 结果
 
@@ -21,7 +21,7 @@ TLC 穷举前 N−1 和全部 N 个观察值。每个编号由 K 测试程序的
 
 ## 反例
 
-在临时副本把 `    if core::has_id(fx.ids[..], fx.depth, res_id) {` 改为 `    if res_id == 9999 {` 后，第 16 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
+在临时副本把 `    if test_fixture_core::has_id(fx.ids[..], fx.depth, res_id) {` 改为 `    if res_id == 9999 {` 后，第 16 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
 
 ## 复核
 
